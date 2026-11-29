@@ -1,0 +1,145 @@
+@font-face { font-family: "Michroma"; src: url("../../third_party/fonts/Michroma-Regular.ttf"); }
+@font-face { font-family: "Inter"; src: url("../../third_party/fonts/Inter-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "Inter"; src: url("../../third_party/fonts/Inter-SemiBold.ttf"); font-weight: 600 700; }
+@font-face { font-family: "Inter Display"; src: url("../../third_party/fonts/InterDisplay-SemiBold.ttf"); font-weight: 600; }
+@font-face { font-family: "JetBrains Mono"; src: url("../../third_party/fonts/JetBrainsMono-Medium.ttf"); }
+
+:root {
+  --blue: #c8853a; --blue-dark: #9a5f1e; --navy: #1c2452; --black: #141518;
+  --yellow: #f2b100; --lightblue: #a9cdea; --orange: #ef5a1f; --green: #35e04f; --red: #e2231a;
+  --ink: #1d1d1f; --muted: #5b6070; --rule: #d9dde4; --tint: #faf1ea; --azure: #d8434f; --amber: #f2913a;
+}
+
+@page { size: A4; margin: 18mm 19mm 20mm 19mm;
+  @bottom-center { content: counter(page); font: 8pt "Michroma"; color: #8a909c; }
+  @bottom-left { content: "SQ-10  OWNER'S MANUAL"; font: 6.5pt "Michroma"; letter-spacing: .18em; color: #a3a8b3; }
+}
+@page bare { margin: 0; @bottom-center { content: none; } @bottom-left { content: none; } }
+
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font-family: "Inter", sans-serif; font-size: 9.2pt; line-height: 1.45; color: var(--ink); }
+
+/* ---------- full-bleed pages ---------- */
+.cover, .part, .back { page: bare; break-before: page; width: 100vw; height: 100vh; position: relative; overflow: hidden; }
+.cover { background: radial-gradient(ellipse at 50% 30%, #23262d 0%, #121317 70%); color: #fff; padding: 22mm 18mm; }
+.cover-top { display: flex; justify-content: space-between; align-items: center; }
+.brandline { font-family: "Michroma"; letter-spacing: .32em; font-size: 11pt; display: flex; align-items: center; gap: 10px; }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--blue); display: inline-block; }
+.maker { font-family: "Inter"; font-weight: 600; color: #9aa0ad; font-size: 11pt; }
+.light { color: #fff; }
+.cover-title { font-family: "Michroma"; font-weight: 400; font-size: 64pt; letter-spacing: .14em; margin: 38mm 0 0; line-height: 1; }
+.cover-sub { font-size: 12pt; color: #b9bfcc; margin: 8mm 0 0; line-height: 1.6; letter-spacing: .02em; }
+.cover-shot { position: absolute; left: 12mm; right: 12mm; width: calc(100% - 24mm); top: 132mm; border-radius: 3mm; box-shadow: 0 6mm 18mm rgba(0,0,0,.6); }
+.cover-foot { position: absolute; left: 18mm; right: 18mm; bottom: 20mm; display: flex; justify-content: space-between; align-items: baseline; border-top: 1px solid #3a3e48; padding-top: 5mm; }
+.cover-doc { font-family: "Michroma"; letter-spacing: .3em; font-size: 12pt; }
+.cover-ver { font-family: "JetBrains Mono"; color: #9aa0ad; font-size: 10pt; }
+
+.part { background: var(--black); color: #fff; display: flex; flex-direction: column; justify-content: center; padding: 0 22mm; }
+.part::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 52mm; background: #0b0b0c; border-top: 2mm solid var(--blue); }
+.part-no { font-family: "Michroma"; letter-spacing: .4em; font-size: 12pt; opacity: .8; }
+.part-title { font-family: "Michroma"; font-size: 30pt; letter-spacing: .06em; margin-top: 6mm; line-height: 1.2; }
+
+.back { background: #121317; display: flex; flex-direction: column; justify-content: flex-end; align-items: flex-start; padding: 22mm 18mm; gap: 4mm; }
+
+/* ---------- text pages ---------- */
+.page { break-before: page; }
+h2 { font-family: "Michroma"; font-weight: 400; font-size: 17pt; letter-spacing: .05em; color: var(--blue-dark); margin: 9mm 0 4mm; text-transform: uppercase; break-after: avoid; }
+h2.first { margin-top: 0; padding-top: 2mm; border-top: 3px solid var(--blue); }
+h3 { font-family: "Michroma"; font-weight: 400; font-size: 9.5pt; letter-spacing: .12em; text-transform: uppercase; color: var(--black); margin: 6mm 0 2mm; break-after: avoid; }
+h4 { font-family: "Inter"; font-weight: 600; font-size: 9pt; margin: 0 0 1mm; color: var(--blue-dark); }
+p { margin: 0 0 2.6mm; }
+.lead { font-size: 11pt; line-height: 1.55; color: #24262c; }
+a { color: var(--blue-dark); text-decoration: none; }
+b { font-weight: 600; }
+code { font-family: "JetBrains Mono"; font-size: 8.2pt; background: #f1f2f5; padding: 0 3px; border-radius: 2px; white-space: nowrap; }
+kbd { font-family: "Inter"; font-weight: 600; font-size: 7.8pt; border: 1px solid #b9bec8; border-bottom-width: 2px; border-radius: 3px; padding: 0 4px; background: #fafafa; }
+.small { font-size: 7.8pt; color: var(--muted); }
+
+ol.steps { counter-reset: s; list-style: none; padding: 0; margin: 0 0 3mm; }
+ol.steps > li { counter-increment: s; position: relative; padding-left: 8mm; margin-bottom: 1.6mm; break-inside: avoid; }
+ol.steps > li::before { content: counter(s); position: absolute; left: 0; top: .1em; width: 5mm; height: 5mm; border-radius: 50%; background: var(--blue); color: #fff; font: 7pt/5mm "Michroma"; text-align: center; }
+ul.tight { margin: 0 0 3mm; padding-left: 5mm; } ul.tight li { margin-bottom: 1.2mm; }
+
+/* inline panel pads */
+.pad { display: inline-block; font-family: "Inter"; font-weight: 600; font-size: 7.4pt; letter-spacing: .03em; padding: 0 5px; border-radius: 3px; line-height: 1.55; white-space: nowrap; vertical-align: .05em; }
+.pad.orange { background: var(--orange); color: #fff; }
+.pad.yellow { background: var(--yellow); color: #1d1d1f; }
+.pad.blue { background: var(--lightblue); color: #1d2a3a; }
+.ui { font-family: "Inter"; font-weight: 600; font-size: 8pt; background: #2a2d34; color: #e8e9ec; border-radius: 3px; padding: 0 5px; white-space: nowrap; }
+.led { font-family: "JetBrains Mono"; background: #1a0d0d; color: #ff3b2f; padding: 0 4px; border-radius: 2px; font-size: 8.4pt; }
+.green { color: #1a9e33; font-weight: 600; }
+.sw { display: inline-block; width: 9mm; height: 4mm; border-radius: 2px; vertical-align: middle; }
+.sw.yellow { background: var(--yellow); } .sw.blue { background: var(--lightblue); } .sw.orange { background: var(--orange); }
+
+/* boxes */
+.aside { border-left: 3px solid var(--blue); background: var(--tint); padding: 2.2mm 3.5mm; margin: 3mm 0 3.5mm; font-size: 8.5pt; color: #2b3240; break-inside: avoid; }
+.note { border: 1px solid #c9d8ea; border-radius: 2mm; padding: 2.5mm 3.5mm; margin: 3mm 0; font-size: 8.6pt; background: #fbfcfe; break-inside: avoid; }
+
+/* figures */
+figure { margin: 3mm 0 3mm; break-inside: avoid; }
+figure img { width: 100%; display: block; border-radius: 1.5mm; box-shadow: 0 .6mm 2.5mm rgba(0,0,0,.18); }
+figure.half-right { float: right; width: 44%; margin: 1mm 0 3mm 5mm; }
+figure.half-right.tall { width: 52%; }
+.caption { font-size: 7.8pt; color: var(--muted); margin-top: -1mm; }
+figure.diagram img, figure.diagram svg { box-shadow: none; width: 100%; height: auto; }
+figure.diagram.small svg { width: 70%; display: block; margin: 0 auto; }
+
+/* annotated tour */
+figure.annotated { position: relative; }
+.callout { position: absolute; width: 5.2mm; height: 5.2mm; border-radius: 50%; background: #fff; color: var(--black); border: 1.6px solid var(--black);
+  font: 7pt/4.8mm "Michroma"; text-align: center; transform: translate(-50%, -50%); box-shadow: 0 .4mm 1mm rgba(0,0,0,.4); }
+/* positions in % of the full window picture */
+.legend ol { margin: 0; padding-left: 5mm; font-size: 8.5pt; }
+.legend li { margin-bottom: 1.3mm; break-inside: avoid; }
+
+/* tables and lists */
+table { border-collapse: collapse; width: 100%; margin: 2mm 0 4mm; font-size: 8.6pt; break-inside: auto; }
+table.spec th { text-align: left; font-family: "Michroma"; font-weight: 400; font-size: 7pt; letter-spacing: .1em; text-transform: uppercase; color: #fff; background: var(--black); padding: 1.6mm 2.4mm; }
+table.spec td { border-bottom: 1px solid var(--rule); padding: 1.5mm 2.4mm; vertical-align: top; }
+table.spec tr { break-inside: avoid; }
+table.spec td:first-child { font-weight: 600; white-space: nowrap; }
+table.spec.l2 td:first-child { text-align: center; width: 8mm; }
+table.spec.l2 td:nth-child(2) { font-family: "Michroma"; font-size: 7pt; letter-spacing: .04em; white-space: nowrap; }
+table.progs-table td:first-child { width: 8mm; text-align: center; }
+table.progs-table td:nth-child(2) { white-space: nowrap; font-weight: 600; }
+table.plain td { padding: 1.2mm 2mm; vertical-align: middle; }
+table.plain td:first-child { width: 12mm; }
+
+dl.defs { margin: 0 0 3mm; display: grid; grid-template-columns: 34mm 1fr; column-gap: 4mm; row-gap: 1.8mm; }
+dl.defs dt { font-weight: 600; color: var(--blue-dark); }
+dl.defs dd { margin: 0; }
+dl.qa dt { font-weight: 600; margin-top: 2.6mm; color: var(--blue-dark); break-after: avoid; }
+dl.qa dd { margin: .6mm 0 0; }
+
+.cols2 { columns: 2; column-gap: 7mm; }
+.cols3 { columns: 3; column-gap: 6mm; }
+.progs div { font-family: "Inter"; font-size: 8.8pt; padding: .7mm 0; border-bottom: 1px solid var(--rule); break-inside: avoid; }
+.bank > div { break-inside: avoid; margin-bottom: 3mm; font-size: 8.6pt; }
+
+/* contents */
+.toc { margin-top: 8mm; border-top: 1px solid var(--rule); padding-top: 3mm; }
+.toc h3 { margin-top: 0; }
+.toc-list { list-style: none; padding: 0; margin: 0; columns: 2; column-gap: 10mm; font-size: 8.8pt; }
+.toc-list li { break-inside: avoid; padding: .5mm 0; }
+.toc-list li span { font-family: "Michroma"; font-size: 7.4pt; letter-spacing: .08em; color: var(--blue-dark); display: block; margin-top: 2mm; text-transform: uppercase; }
+.toc-list li.sub { padding-left: 4mm; }
+.toc-list a { color: var(--ink); }
+.toc-list .pg { float: right; color: var(--muted); font-family: "JetBrains Mono"; font-size: 8pt; font-style: normal; }
+
+/* blank chart */
+.chart { margin: 4mm 0 8mm; break-inside: avoid; }
+.chart-head { display: grid; grid-template-columns: 22mm 60mm 1fr; gap: 3mm; font-family: "Michroma"; font-size: 6.5pt; letter-spacing: .12em; color: var(--muted); text-transform: uppercase; border-bottom: 1px solid #999; padding-bottom: 6mm; margin-bottom: 2mm; }
+.chart img { width: 100%; display: block; }
+.chart-lines div { border-bottom: 1px solid #bbb; height: 7mm; }
+
+.page.cont { break-before: auto; }
+figure.mid { width: 72%; margin-left: auto; margin-right: auto; }
+figure.wide { width: 86%; margin-left: auto; margin-right: auto; }
+figure.half-right.narrow { width: 30%; }
+.cols4 { columns: 4; column-gap: 5mm; }
+figure.mid.small { width: 60%; }
+
+figure.strip img { border-radius: 1mm; }
+table.spec.wires td:first-child { white-space: normal; width: 30mm; }
+table.spec.wires td { font-size: 8.2pt; }

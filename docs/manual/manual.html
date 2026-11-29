@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Contenu SQ-10 Owner's Manual</title>
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+
+<section class="cover">
+  <div class="cover-top">
+    <div class="brandline"><span class="dot"></span>SQ-10</div>
+    <div class="maker">contenu</div>
+  </div>
+  <h1 class="cover-title" style="font-size: 58pt;">SQ-10</h1>
+  <p class="cover-sub">Analog sequencer<br>VST3 &middot; AU &middot; Standalone</p>
+  <img class="cover-shot" src="shots/full.jpg" alt="The SQ-10 panel">
+  <div class="cover-foot">
+    <div class="cover-doc">OWNER'S MANUAL</div>
+    <div class="cover-ver">Version 0.3.5</div>
+  </div>
+</section>
+
+<section class="page">
+<h2 class="first">Welcome</h2>
+<p class="lead">Contenu SQ-10 is an analog sequencer after a 1978 classic: three rows of twelve voltage controls, a voltage-controlled clock, and a field of jacks. It was built from the instrument's circuit diagram, part by part, and it works in volts, as the instrument did.</p>
+<p>The SQ-10 makes no sound. It makes voltages and triggers, and a synthesizer turns them into notes. In a host the voltages leave the plugin on its outputs, as on patch cords, and go to the side-chain input of a synth on another track: an MS-20 plugin, or the Contenu MS-50.</p>
+<p>The front panel is the 1978 one. Everything a plugin adds is kept off it: a rear panel behind the REAR key, a settings sheet, and the strip under the panel that connects it to the host.</p>
+
+<div class="toc">
+  <h3>Contents</h3>
+  <ol class="toc-list">
+    <li class="sub"><a href="#install">Installing the SQ-10</a></li>
+    <li class="sub"><a href="#tour">A tour of the window</a></li>
+    <li class="sub"><a href="#sequence">Making a sequence</a></li>
+    <li class="sub"><a href="#jacks">The jacks</a></li>
+    <li class="sub"><a href="#synth">Playing a synth</a></li>
+    <li class="sub"><a href="#rear">The rear panel</a></li>
+    <li class="sub"><a href="#settings">Settings</a></li>
+    <li class="sub"><a href="#midi">MIDI</a></li>
+    <li class="sub"><a href="#programs">Programs</a></li>
+    <li class="sub"><a href="#specs">Specifications</a></li>
+  </ol>
+</div>
+</section>
+
+<section class="page" id="install">
+<h2 class="first">Installing the SQ-10</h2>
+<p>Download the build for your computer from the release page of the project and unzip it.</p>
+<dl class="defs">
+  <dt>Windows</dt><dd>Copy the <code>SQ-10.vst3</code> folder to <code>C:\Program Files\Common Files\VST3</code>. <code>SQ-10.exe</code> is the standalone app; keep it where you like.</dd>
+  <dt>macOS</dt><dd>Copy <code>SQ-10.vst3</code> to <code>~/Library/Audio/Plug-Ins/VST3</code> and <code>SQ-10.component</code> (AU) to <code>~/Library/Audio/Plug-Ins/Components</code>. <code>SQ-10.app</code> is the standalone app.</dd>
+</dl>
+<div class="aside">The macOS build is not notarized by Apple. If macOS refuses to open it, clear the download flag once in Terminal: <code>xattr -dr com.apple.quarantine</code> followed by the path of the copied file.</div>
+<p>Start your host and let it scan for plugins. The SQ-10 is listed as an instrument. You can also build it from its source: <code>build.cmd</code> on Windows, <code>./build.sh</code> on macOS.</p>
+</section>
+
+<section class="page" id="tour">
+<h2 class="first">A tour of the window</h2>
+<figure><img src="shots/full.jpg" alt="The window"></figure>
+<p>From top to bottom: the bar, the panel with its controls and jacks, and the host interface strip.</p>
+<h3>The bar</h3>
+<figure class="strip"><img src="shots/bar.jpg" alt="The bar"></figure>
+<dl class="defs">
+  <dt>Arrow keys</dt><dd>The previous and the next program.</dd>
+  <dt>Display</dt><dd>The current program: click the name for the list. While you point at a control, the display names it and shows its value.</dd>
+  <dt>SAVE</dt><dd>Stores the panel as a program of your own.</dd>
+  <dt>REAR</dt><dd>Turns the panel around to the rear panel, and back.</dd>
+  <dt>Cog</dt><dd>Opens the settings sheet.</dd>
+  <dt>MIDI</dt><dd>The lamp flickers when MIDI comes in.</dd>
+  <dt>Three bars</dt><dd>The menu: your program files, undo, cables, MIDI clips, window size, this manual, help and About.</dd>
+</dl>
+<h3>Using the controls</h3>
+<p>Drag a knob up and down; hold Shift for fine steps. Double-click returns a control to its default, right-click lets you type a value. Click a switch where you want it. Click the two square keys to press them.</p>
+<h3>The host interface</h3>
+<figure class="strip"><img src="shots/strip.jpg" alt="The host interface strip"></figure>
+<p>The strip under the panel is not on the instrument. On the left are two jacks that bring voltages in from the host. On the right it shows what the first three outputs carry, and the voltages of rows A, B and C at this moment.</p>
+</section>
+
+<section class="page" id="sequence">
+<h2 class="first">Making a sequence</h2>
+<figure class="half-right narrow"><img src="shots/controls.jpg" alt="Clock and mode"></figure>
+<p>A sequence is twelve steps. At each step the SQ-10 puts out three voltages, one from each row, and a trigger.</p>
+<dl class="defs">
+  <dt>START/STOP</dt><dd>Starts the clock at step 1, and stops it.</dd>
+  <dt>STEP</dt><dd>Moves one step on, in the stepped modes.</dd>
+  <dt>Clock generator</dt><dd>The speed of the sequence, SLOW to FAST. The lamp beside it flashes with the clock.</dd>
+  <dt>SEQUENCE MODE</dt><dd>Six positions, see below.</dd>
+  <dt>PORTAMENTO A, B</dt><dd>Glide from step to step on rows A and B.</dd>
+  <dt>DUTY</dt><dd>The length of the trigger within the step: short notes to notes that almost touch.</dd>
+</dl>
+<h3>Sequence mode</h3>
+<table class="spec">
+  <tr><th>Steps</th><th>Mode</th><th>What it does</th></tr>
+  <tr><td>12 &times; 3</td><td>Stepped</td><td>The clock rests. Each press of STEP, or each pulse into the STEP jack, moves one step on.</td></tr>
+  <tr><td>12 &times; 3</td><td>Continuous</td><td>The clock runs the twelve steps round and round.</td></tr>
+  <tr><td>12 &times; 3</td><td>One time</td><td>The clock runs the twelve steps once and stops.</td></tr>
+  <tr><td>24 &times; 1</td><td>Stepped</td><td rowspan="3">As above, with rows A and B played one after the other as 24 steps. Row C runs alongside.</td></tr>
+  <tr><td>24 &times; 1</td><td>Continuous</td></tr>
+  <tr><td>24 &times; 1</td><td>One time</td></tr>
+</table>
+<h3>The three rows</h3>
+<figure class="wide"><img src="shots/rows.jpg" alt="The rows of voltage controls"></figure>
+<p>Each knob sets the voltage of its row at its step. The lamps above show the step that is playing. Rows A and B have a range switch: &plusmn;1 V for fine pitch steps, &plusmn;5 V for the full range. Row C runs from 0 to +5 V and is the row for filter, loudness, or the clock itself.</p>
+<div class="aside">Pitch: at 1 volt per octave, a twelfth of a volt is a semitone, so the &plusmn;1 V range covers two octaves. With a scale switched on at the rear panel, rows A and B land on notes, and the display shows the note of the knob you point at.</div>
+</section>
+
+<section class="page" id="jacks">
+<h2 class="first">The jacks</h2>
+<figure><img src="shots/jacks.jpg" alt="The jack field"></figure>
+<p>Drag from one jack to another to make a cable. Drag a plug away to move it; drop it on empty panel, or right-click it, to remove it. <i>Remove all cables</i> is in the menu.</p>
+<dl class="defs">
+  <dt>CHANNEL A, B, C VOLTAGE OUT</dt><dd>The voltage of each row at the current step.</dd>
+  <dt>MULTIPLE TRIG OUT</dt><dd>A trigger at every step: rests at +5 V and goes to ground while the note sounds.</dd>
+  <dt>RESET TRIG IN</dt><dd>A trigger here sends the sequence back to step 1.</dd>
+  <dt>TRIG OUT 1 to 12</dt><dd>A trigger at that step only.</dd>
+  <dt>STEP, START/STOP</dt><dd>A trigger does what the key of that name does.</dd>
+  <dt>CLOCK SPEED LINEAR IN</dt><dd>A voltage of 0 to +5 V added to the clock knob.</dd>
+  <dt>&times;2/VOLT</dt><dd>Each volt doubles the clock speed.</dd>
+  <dt>&divide;2/VOLT</dt><dd>Each volt halves the clock speed.</dd>
+  <dt>ANALOG MIXER</dt><dd>OUT is the sum of IN 1 and IN 2.</dd>
+</dl>
+<h3>Patching the SQ-10 into itself</h3>
+<ul class="tight">
+  <li><b>Steps of different length.</b> Patch CHANNEL C VOLTAGE OUT into &divide;2/VOLT. A step with C at 1 V lasts twice as long, at 2 V four times.</li>
+  <li><b>A shorter sequence.</b> Patch a step's TRIG OUT into RESET TRIG IN. Step 9 into reset gives eight steps.</li>
+  <li><b>Two rows as one voltage.</b> Patch two voltage outputs into the analog mixer. Its output leaves the plugin on Out 3.</li>
+</ul>
+<p>The two jacks in the host interface strip, SIDE-CHAIN L and R, are sources like any other: they carry two voltages from another track, for example a trigger from a synth's keyboard into STEP.</p>
+</section>
+
+<section class="page" id="synth">
+<h2 class="first">Playing a synth</h2>
+<p>Each output of the plugin is a stereo pair, and each side carries one voltage. Think of one output as one two-wire patch cord: the host carries it to the side-chain input of the synth.</p>
+<table class="spec wires">
+  <tr><th>The host calls it</th><th>Left wire</th><th>Right wire</th><th>Plug it into</th></tr>
+  <tr><td>A + Trig (Out 1)</td><td>Row A, the pitch</td><td>Trigger: rests at +5 V, at ground while the note sounds</td><td>MS-50 side-chain 1: EXT IN, EXT TRIG</td></tr>
+  <tr><td>B + C (Out 2)</td><td>Row B</td><td>Row C</td><td>MS-50 side-chain 2: EXT B, EXT C</td></tr>
+  <tr><td>Mixer + Gate (Out 3)</td><td>Analog mixer out</td><td>Gate: 0 V at rest, +5 V while the note sounds</td><td>Synths that want a positive gate</td></tr>
+  <tr><td>Velocity + Wheel (Out 4, off)</td><td>Velocity of the last MIDI note played in</td><td>Mod wheel</td><td>Any 0 to +5 V input</td></tr>
+</table>
+<div class="aside">These are voltages, not sound. 4 V is full scale, 0.25 per volt, as on the MS-50; a setting changes that to 10 V. Any change of level on the way changes the pitch, so keep faders at 0 dB and never send these outputs to the loudspeakers.</div>
+<h3>In Cubase, with the Contenu MS-50</h3>
+<ol class="steps">
+  <li>Load the SQ-10 on one instrument track and the MS-50 on another.</li>
+  <li>For rows B and C, open the SQ-10's <i>Activate Outputs</i> and tick <span class="ui">B + C</span>.</li>
+  <li>Route every SQ-10 channel to <span class="ui">No Bus</span>: fader at 0 dB, pan centred, no inserts.</li>
+  <li>On the MS-50, turn side-chain on with source <span class="ui">SQ-10 A + Trig</span>, and <span class="ui">SQ-10 B + C</span> for side-chain 2. Sends at 0 dB.</li>
+  <li>In the MS-50 menu choose <i>Patch for SQ-10</i>, or load a program from "With the SQ-10".</li>
+  <li>Start the transport or press START/STOP. Tune with the SQ-10's knobs, not with faders.</li>
+</ol>
+<p>Other hosts work the same way: the SQ-10's output is the source of the synth's side-chain. An MS-20 style synth takes the pitch on the left and wants the trigger of Out 1; set <i>A and B pitch law</i> to Hz/V in the settings if its pitch input is Hz/V.</p>
+</section>
+
+<section class="page" id="rear">
+<h2 class="first">The rear panel</h2>
+<figure><img src="shots/rearpanel.jpg" alt="The rear panel"></figure>
+<p>The REAR key turns the panel around. Nothing here is on the instrument, and all of it starts off or neutral, so the front behaves like 1978 until you set something. Drag a value up or down or use the wheel; double-click gives its default.</p>
+<dl class="defs">
+  <dt>STEP EDIT</dt><dd>For each step. RATCHET: one to four triggers within the step. CHANCE: how likely the step is to sound. GATE: the step's own length, or DUTY to follow the knob. SLIDE: glide into the step.</dd>
+  <dt>ROWS</dt><dd>LENGTH and DIVIDE give rows A, B and C their own length and speed in the 12-step modes, for sequences that drift against each other. SWING lengthens the first step of each pair. MUTATE moves notes of row A by a scale step each time the sequence comes round.</dd>
+  <dt>SCALE, KEY</dt><dd>Rows A and B snap to the notes of the scale. 0 V is C3.</dd>
+  <dt>PATTERNS</dt><dd>Sixteen sets of knobs and step data. A pad changes pattern at the end of the pass, or at once when stopped; shift-click copies the current pattern into a pad. CHAIN plays 1 to 2, 4, 8 or 16 in turn.</dd>
+  <dt>DRAG MIDI CLIP</dt><dd>Drag the pattern to a track as a MIDI clip. IMPORT CLIP, or a <code>.mid</code> file dropped on the plugin, puts a clip's notes on row A and its velocities on row C.</dd>
+  <dt>ROW TOOLS</dt><dd>Shift left and right, reverse, invert, dice (within the scale), clear. TO A, B, C copies a row onto another; with Shift, a fifth up.</dd>
+  <dt>SNAPSHOTS</dt><dd>STORE A and STORE B keep the 36 voltage controls. With MORPH ON the knobs follow the MORPH value from A to B; it can be automated.</dd>
+</dl>
+</section>
+
+<section class="page" id="settings">
+<h2 class="first">Settings</h2>
+<figure class="half-right tall"><img src="shots/sheet.jpg" alt="Settings sheet"></figure>
+<p>The cog opens the settings sheet. Click a row to change it, or drag sideways. The first row is stored with the program; the others belong to the instrument and are saved with your project.</p>
+<dl class="defs">
+  <dt>24 STEPS: ROW A ON A, ROW B ON B</dt><dd>In the 24-step modes, keeps each row on its own output, as the instrument does with a plug in both.</dd>
+  <dt>START AND STOP WITH THE HOST</dt><dd>The sequence follows the host's transport.</dd>
+  <dt>CLOCK FROM HOST TEMPO</dt><dd>Steps of one bar down to a 1/32 note, in time with the host. The clock knob then rests.</dd>
+  <dt>MIDI KEYS</dt><dd>What incoming notes do, see MIDI.</dd>
+  <dt>MIDI NOTES OUT</dt><dd>A MIDI note for every trigger, with pitch bend if you choose.</dd>
+  <dt>CHANNEL B, C AS MIDI CC</dt><dd>Sends the row as a controller.</dd>
+  <dt>A AND B PITCH LAW</dt><dd>1 V/octave or Hz/V.</dd>
+  <dt>VOLTAGE AT FULL SCALE</dt><dd>4 V, or 10 V for a DC-coupled audio interface.</dd>
+  <dt>DRIFT</dt><dd>At 0 the unit is steady. Turn it up for a clock and voltages that wander a little, like a unit warming up.</dd>
+</dl>
+</section>
+
+<section class="page" id="midi">
+<h2 class="first">MIDI</h2>
+<p>The instrument has no MIDI. The plugin takes notes from a keyboard or a clip and uses them as the MIDI KEYS setting says.</p>
+<table class="spec">
+  <tr><td>Press STEP</td><td>Every note presses the STEP key.</td></tr>
+  <tr><td>Transpose</td><td>The last key moves row A up or down; C3 is no change. TRANSPOSE B TOO moves row B with it. With FIRST KEY RESTARTS the first key of a phrase starts again at step 1.</td></tr>
+  <tr><td>Transpose, play while held</td><td>The first key starts at step 1; letting go stops.</td></tr>
+  <tr><td>Jump to step</td><td>C3 to B3 jump to steps 1 to 12, C4 to B4 to row B in the 24-step modes.</td></tr>
+  <tr><td>Step record</td><td>Each note fills the next step of row A, then B, with its velocity on row C. The sustain pedal skips a step.</td></tr>
+  <tr><td>C1 to D#2</td><td>Pick patterns 1 to 16, when that setting is on.</td></tr>
+</table>
+<h3>MIDI out</h3>
+<p>With MIDI NOTES OUT the SQ-10 plays any MIDI instrument: one note per trigger. With pitch bend (channel 2, a range of 48 semitones) glide and fine tuning follow too. Rows B and C can go out as controllers.</p>
+<h3>Automation</h3>
+<p>Every control is a host parameter: the knobs, the switches, each step's ratchet, chance, gate and slide, Transpose and Restart.</p>
+<h3>Saved with your project</h3>
+<p>Everything: the panel, the cables, the sixteen patterns, the settings and the window size.</p>
+</section>
+
+<section class="page" id="programs">
+<h2 class="first">Programs</h2>
+<p>A program holds the panel, the cables, the rear panel and the sixteen patterns. The list is in groups: a blank panel and starting points, the two classic uses of the instrument (twelve notes with steps of different length, and 24 steps moved on from a keyboard), and one group for each addition of the rear panel.</p>
+<h3>Saving</h3>
+<ol class="steps">
+  <li>Press <span class="ui">SAVE</span>.</li>
+  <li>Type a name and press Save. The same name again replaces the program.</li>
+</ol>
+<p>Your programs come after the factory ones in the list. To remove one, load it and choose <i>Delete program</i> in the menu. <i>Open programs folder</i> shows the files, which you can copy to another computer.</p>
+<h3>The menu</h3>
+<table class="spec">
+  <tr><td>Undo</td><td>Takes back the last change of cables, patterns or rows.</td></tr>
+  <tr><td>Remove all cables</td><td>Clears the jack field.</td></tr>
+  <tr><td>All voltage controls to zero</td><td>Rows A and B to the middle, row C fully left.</td></tr>
+  <tr><td>Export, Import MIDI clip</td><td>The pattern as a MIDI file, and back.</td></tr>
+  <tr><td>Size</td><td>The window from 60% to 200%.</td></tr>
+  <tr><td>Owner's manual, Help</td><td>This manual, and a one-page summary of the rear panel and MIDI.</td></tr>
+</table>
+</section>
+
+<section class="page" id="specs">
+<h2 class="first">Specifications</h2>
+<table class="spec">
+  <tr><td>Steps</td><td>12 in three rows, or 24 with rows A and B in series</td></tr>
+  <tr><td>Rows A, B</td><td>&plusmn;1 V or &plusmn;5 V, with portamento</td></tr>
+  <tr><td>Row C</td><td>0 to +5 V</td></tr>
+  <tr><td>Clock</td><td>Voltage controlled: linear, &times;2/volt and &divide;2/volt inputs; or from the host's tempo</td></tr>
+  <tr><td>Modes</td><td>Stepped, continuous, one time; 12 or 24 steps</td></tr>
+  <tr><td>Triggers</td><td>Multiple trigger, twelve step triggers, reset in; +5 V falling to ground</td></tr>
+  <tr><td>Mixer</td><td>Two inputs, summed</td></tr>
+  <tr><td>Outputs to the host</td><td>Four stereo pairs of voltages; 0.25 full scale per volt (4 V), or 10 V</td></tr>
+  <tr><td>Inputs from the host</td><td>One stereo side-chain: two voltages on two jacks</td></tr>
+  <tr><td>Rear panel</td><td>Ratchet, chance, gate, slide per step; row length and divide; swing, mutate; scale and key; 16 patterns with chain; row tools; snapshots with morph</td></tr>
+  <tr><td>MIDI</td><td>Keys for step, transpose, jump and step record; notes, pitch bend and CC out; clip drag-out and import</td></tr>
+  <tr><td>Formats</td><td>VST3 (Windows, macOS), AU (macOS), Standalone</td></tr>
+</table>
+<h3>About the SQ-10</h3>
+<p>Made by Contenu. The engine follows the instrument's circuit diagram and is checked with every build against the function tests of its service manual. How it was made is in the menu under <span class="ui">About SQ-10</span>, <i>How this was made</i>.</p>
+<p class="small">Contenu SQ-10 is an independent instrument, free under the GNU Affero General Public License v3. Korg, SQ-10, MS-20 and MS-50 are trademarks of their owner; Contenu is not affiliated with or endorsed by Korg. VST is a registered trademark of Steinberg Media Technologies GmbH. Cubase is a trademark of Steinberg. The SQ-10 uses JUCE and the Michroma, Inter, JetBrains Mono and Passion One typefaces (SIL Open Font License).</p>
+</section>
+
+<section class="back">
+  <div class="brandline light"><span class="dot"></span>SQ-10</div>
+  <div class="maker light">contenu</div>
+</section>
+
+</body>
+</html>

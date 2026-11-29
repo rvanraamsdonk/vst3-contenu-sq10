@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contenu SQ-10 · Analog Sequencer</title>
+<meta name="description" content="Contenu SQ-10: a free VST3 analog sequencer built from the circuit diagram of a 1978 classic. Sends real control voltages to the side-chain of an MS-20 or MS-50.">
+<meta property="og:title" content="Contenu SQ-10 · Analog Sequencer">
+<meta property="og:description" content="A 1978 analog sequencer, rebuilt from its circuit diagram as a free VST3. Real CV and gate into your synth's side-chain.">
+<meta property="og:image" content="assets/panel-1600.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Michroma&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#141416;--bg2:#1c1c1f;--panel:#232327;--line:#33333a;
+  --fg:#ecebe7;--mute:#9d9ca3;--amber:#f08a24;--amber2:#ffb15c;--cream:#f2dfa8;--red:#d8352a;
+  --radius:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block;height:auto}
+a{color:var(--amber2);text-decoration:none}
+a:hover{text-decoration:underline}
+code,.mono{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.92em}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(20,20,22,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:24px;height:56px}
+.logo{display:flex;align-items:center;gap:12px;font-family:Michroma;font-weight:400;font-size:13px;letter-spacing:.32em;color:var(--fg)}
+.logo:hover{text-decoration:none}
+.maker{font-weight:600;color:#9aa0ad;font-size:14px}
+.logo i{width:9px;height:9px;border-radius:50%;background:#35b7e8;box-shadow:0 0 10px #35b7e8}
+nav ul{display:flex;gap:22px;align-items:center;list-style:none;margin:0 0 0 auto;padding:0}
+nav ul a{color:var(--mute);font-family:Michroma;font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+nav ul a:hover{color:var(--fg);text-decoration:none}
+@media (max-width:720px){nav ul{display:none}}
+
+/* hero */
+.hero{position:relative;padding:72px 0 0;overflow:hidden;
+  background:radial-gradient(1200px 500px at 70% -10%,rgba(240,138,36,.16),transparent 60%),
+             radial-gradient(800px 400px at 0% 10%,rgba(216,53,42,.10),transparent 60%)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:400 9px/1 Michroma,sans-serif;letter-spacing:.14em;white-space:nowrap;text-transform:uppercase;color:var(--amber);border:1px solid rgba(240,138,36,.35);padding:7px 11px;border-radius:999px}
+.eyebrow b{width:7px;height:7px;border-radius:50%;background:var(--red);box-shadow:0 0 8px var(--red);animation:blink 1.1s steps(2) infinite}
+@keyframes blink{50%{opacity:.15}}
+h1{font-family:Michroma,sans-serif;font-size:clamp(30px,5.6vw,66px);line-height:1.12;letter-spacing:.04em;margin:26px 0 20px;font-weight:400}
+h1 span{color:var(--amber)}
+.lede{font-size:clamp(17px,2vw,21px);color:#cfced3;max-width:720px;margin:0 0 28px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 20px;border-radius:6px;font-family:Michroma;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.btn:hover{text-decoration:none}
+.btn.primary{background:linear-gradient(#f6e6b9,#e7cf8a);color:#2a2418;box-shadow:0 2px 0 #b59a55,0 8px 24px rgba(240,200,120,.18)}
+.btn.ghost{border:1px solid var(--line);color:var(--fg);background:var(--bg2)}
+.shot{margin-top:48px;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);
+  box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.03);cursor:zoom-in}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;margin-top:28px}
+.stats div{background:var(--bg2);padding:18px 20px}
+.stats strong{display:block;font-size:26px;font-weight:800;color:var(--amber2)}
+.stats span{color:var(--mute);font-size:14px}
+.stats strong{font-family:Michroma;font-weight:400;font-size:20px!important;letter-spacing:.06em;margin-bottom:6px}
+.cover-foot{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;border-top:1px solid #3a3e48;padding:20px 0 30px;margin-top:44px}
+.cover-doc{font-family:Michroma;letter-spacing:.3em;font-size:13px}
+.cover-ver{font-family:"JetBrains Mono";color:#9aa0ad;font-size:13px}
+@media (max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}}
+
+/* sections */
+section{padding:84px 0;border-top:1px solid var(--line)}
+header+section{border-top:0}
+section.alt{background:var(--bg2)}
+.kicker{font:400 10px/1 Michroma,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--amber)}
+h2{font-family:Michroma,sans-serif;font-weight:400;font-size:clamp(21px,3vw,32px);line-height:1.25;letter-spacing:.04em;margin:16px 0 18px}
+.wrap>.kicker,.g2>div>.kicker{display:block;padding-top:14px;border-top:3px solid var(--amber)}
+h3{font-size:17px;margin:0 0 6px;color:var(--amber2);font-weight:600}
+.sub{color:var(--mute);max-width:720px;font-size:18px;margin:0 0 36px}
+.grid{display:grid;gap:18px}
+.grid>*,.flow>*{min-width:0}
+.step{min-width:0}
+.grid>*,.flow>*{min-width:0}
+.step{min-width:0}
+.g3{grid-template-columns:repeat(3,1fr)}
+.g2{grid-template-columns:1fr 1fr;align-items:center;gap:48px}
+@media (max-width:900px){.g3{grid-template-columns:1fr 1fr}.g2{grid-template-columns:1fr;gap:28px}}
+@media (max-width:600px){.g3{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.card .ic{width:36px;height:36px;border-radius:9px;display:grid;place-items:center;margin-bottom:14px;background:rgba(240,138,36,.12);color:var(--amber)}
+.frame{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 60px -30px rgba(0,0,0,.8);cursor:zoom-in}
+ul.ticks{list-style:none;padding:0;margin:0 0 8px}
+ul.ticks li{padding:8px 0 8px 28px;position:relative;border-bottom:1px dashed var(--line);color:#d6d5da}
+ul.ticks li:before{content:"";position:absolute;left:4px;top:15px;width:10px;height:10px;border-radius:50%;background:var(--amber);box-shadow:0 0 8px rgba(240,138,36,.6)}
+
+/* table */
+.tbl{width:100%;border-collapse:collapse;font-size:15px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.tbl th,.tbl td{text-align:left;padding:13px 16px;border-bottom:1px solid var(--line)}
+.tbl th{font:400 10px/1 Michroma,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#fff;background:#0b0b0c;border-bottom:2px solid var(--amber)}
+.tbl td:first-child{font-weight:600;white-space:nowrap}
+.tbl tr:last-child td{border-bottom:0}
+.scroll{overflow-x:auto}
+
+/* cable diagram */
+.cable-fig{margin:36px 0 12px;overflow-x:auto}
+.cable-fig svg{display:block;width:100%;height:auto}
+.tbl.wide{min-width:760px}
+.note{border-left:3px solid var(--amber);background:rgba(240,138,36,.07);padding:14px 18px;border-radius:0;color:#d6d5da;font-size:15px;margin-top:22px}
+
+/* install */
+.steps{counter-reset:s}
+.step{position:relative;padding-left:56px;margin-bottom:22px}
+.step:before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:400 12px Michroma;color:#16130c;background:var(--amber)}
+pre{background:#0e0e10;border:1px solid var(--line);border-radius:10px;padding:14px 16px;overflow-x:auto;margin:8px 0 0;color:#e8e6df}
+pre .c{color:#77767d}
+
+footer{padding:40px 0;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between}
+
+/* lightbox */
+#lb{position:fixed;inset:0;background:rgba(0,0,0,.92);display:none;align-items:center;justify-content:center;padding:20px;z-index:50;cursor:zoom-out}
+#lb.on{display:flex}
+#lb img{max-height:94vh;width:auto;border-radius:8px}
+
+/* light sections under the dark hero */
+section{--bg:#ffffff;--bg2:#f4f3ef;--panel:#ffffff;--line:#dcdad3;--fg:#1d1d1f;--mute:#5b6070;--amber:#d9731a;--amber2:#b65c10;
+  background:var(--bg);color:var(--fg)}
+section.alt{background:var(--bg2)}
+section .card{box-shadow:0 1px 3px rgba(0,0,0,.06)}
+section ul.ticks li,section .jack,section .note{color:#2b2d33}
+section .sub{color:#3c3f48}
+section .box h4{color:var(--fg)}
+section .jack i{background:#fff;border-color:#8d8779}
+section .jack.r i{border-color:var(--red)}
+section .tbl th{background:#141518}
+section .frame{box-shadow:0 18px 40px -18px rgba(0,0,0,.45);border-color:#141518}
+section pre{background:#141518;border-color:#141518}
+section code{background:#eceae4;padding:1px 5px;border-radius:3px}
+section .note{background:#fbefe2}
+footer{background:#141518}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="logo" href="#"><i></i>SQ-10</a>
+  <ul>
+    <li><a href="#panel">Panel</a></li>
+    <li><a href="#cv">CV &amp; gate</a></li>
+    <li><a href="#rear">Assist features</a></li>
+    <li><a href="#ms50">With the MS-50</a></li>
+    <li><a href="#install">Install</a></li>
+    <li class="maker">contenu</li>
+  </ul>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <span class="eyebrow"><b></b>Free · VST3 · AU · Standalone</span>
+  <h1>Contenu SQ-10.<br><span>Voltage, not MIDI.</span></h1>
+  <p class="lede">A three-channel analog step sequencer modelled on the Korg SQ-10 of 1978, rebuilt from its circuit diagram. It sends real control voltages and gates out of the plugin, so it can play the MS-20 or MS-50 on another track the way the hardware did: through a patch cable.</p>
+  <div class="cta">
+    <a class="btn primary" href="#install">Download</a>
+    <a class="btn ghost" href="https://github.com/rvanraamsdonk/vst3-contenu-sq10">View on GitHub</a>
+  </div>
+  <img class="shot" src="assets/panel-1600.webp" srcset="assets/panel-800.webp 800w, assets/panel-1600.webp 1600w" sizes="(max-width:1180px) 100vw, 1140px" width="1600" height="932" alt="The SQ-10 plugin front panel: start/stop and step buttons, the clock generator, three rows of twelve step knobs, the jack field and the host interface strip">
+  <div class="stats">
+    <div><strong>3 × 12</strong><span>channels × steps</span></div>
+    <div><strong>0.25 / V</strong><span>MS-50 voltage scale</span></div>
+    <div><strong>16</strong><span>patterns with chaining</span></div>
+    <div><strong>41</strong><span>factory sequences</span></div>
+  </div>
+  <div class="cover-foot"><div class="cover-doc">ANALOG SEQUENCER</div><div class="cover-ver">Version 0.3.2</div></div>
+</div></header>
+
+<section id="panel"><div class="wrap">
+  <div class="kicker">The front panel</div>
+  <h2>Every knob from 1978, where you left it.</h2>
+  <p class="sub">The front face stays the original: the same controls, the same jacks, the same behaviour, read straight from the service manual.</p>
+  <div class="grid g3">
+    <div class="card"><div class="ic">◐</div><h3>Three voltage rows</h3><p>Channels A and B at ±1 V or ±5 V, channel C at 0 to +5 V. Twelve steps each, with step LEDs that follow the clock.</p></div>
+    <div class="card"><div class="ic">⟳</div><h3>Sequence modes</h3><p>Six positions on one switch: stepped by hand, continuous or one time, as 12 steps on three rows or rows A and B in series as 24 steps.</p></div>
+    <div class="card"><div class="ic">⏱</div><h3>Voltage-controlled clock</h3><p>A real VCO clock with linear and ×2/volt inputs, so the sequence can speed itself up from its own channel C.</p></div>
+    <div class="card"><div class="ic">◢</div><h3>Portamento and duty</h3><p>Glide on channels A and B, and a duty knob for the gate length, like the hardware's slew and pulse circuits.</p></div>
+    <div class="card"><div class="ic">⌁</div><h3>Patch cables</h3><p>Drag cables between jacks: 12 step trigger outs, multiple trigger, reset, external step and start/stop, and the analog mixer.</p></div>
+    <div class="card"><div class="ic">▤</div><h3>Every control automates</h3><p>Every knob, switch and step setting is a host parameter, so Cubase automation and modulators reach all of it.</p></div>
+  </div>
+</div></section>
+
+<section id="cv" class="alt"><div class="wrap">
+  <div class="kicker">CV &amp; gate side-chain</div>
+  <h2>Four outputs. Eight patch cords.</h2>
+  <p class="sub">The SQ-10 makes no sound. Each of its four stereo outputs is a two-wire patch cord: one voltage on the left, one on the right. Cubase carries that cord to the side-chain input of a synth on another track, an MS-20 plugin or the Contenu MS-50, and the synth turns it into notes.</p>
+
+<figure class="cable-fig">
+<svg viewBox="16 44 728 264" role="img" aria-label="Each SQ-10 output is a two-wire cable. Cubase carries A + Trig to the MS-50's side-chain 1 (EXT IN, EXT TRIG) and B + C to side-chain 2 (EXT B, EXT C); Patch for SQ-10 cables them to the VCO, EG-1, VCF and VCA." font-family="Inter,system-ui,sans-serif" font-size="13">
+<g fill="#232327" stroke="#33333a" stroke-width="1.25"><rect x="24" y="52" width="208" height="248" rx="10"/><rect x="352" y="52" width="184" height="248" rx="10"/><rect x="568" y="52" width="168" height="248" rx="10"/></g>
+<g fill="none" stroke="#4a4a52" stroke-width="1.25"><rect x="40" y="96" width="176" height="84" rx="8"/><rect x="40" y="196" width="176" height="84" rx="8"/><rect x="368" y="96" width="152" height="84" rx="8"/><rect x="368" y="196" width="152" height="84" rx="8"/></g>
+<g fill="#ecebe7"><text x="40" y="78" font-weight="600">SQ-10 outputs</text><text x="368" y="78" font-weight="600">MS-50 side-chains</text><text x="584" y="78" font-weight="600">Patch for SQ-10</text>
+<text x="56" y="120" font-weight="600">A + Trig (Out 1)</text><text x="56" y="146">L  row A pitch</text><text x="56" y="166">R  trigger</text>
+<text x="56" y="220" font-weight="600">B + C (Out 2)</text><text x="56" y="246">L  row B</text><text x="56" y="266">R  row C</text>
+<text x="384" y="120" font-weight="600">Side-chain 1</text><text x="384" y="146">EXT IN</text><text x="384" y="166">EXT TRIG</text>
+<text x="384" y="220" font-weight="600">Side-chain 2</text><text x="384" y="246">EXT B</text><text x="384" y="266">EXT C</text>
+<text x="584" y="146">VCO OCT/V</text><text x="584" y="166">EG-1 TRIG</text><text x="584" y="246">VCF FCM</text><text x="584" y="266">VCA CV</text></g>
+<g fill="#9d9ca3" font-size="11.5"><text x="584" y="98">cables inside the MS-50</text><text x="292" y="130" text-anchor="middle">cable 1</text><text x="292" y="230" text-anchor="middle">cable 2</text></g>
+<g fill="none" stroke-width="2.5"><path d="M220 142H364M220 162H364" stroke="#d8352a"/><path d="M220 242H364M220 262H364" stroke="#f08a24"/></g>
+<g fill="#141416" stroke-width="1.75"><g stroke="#d8352a"><circle cx="216" cy="142" r="4.5"/><circle cx="216" cy="162" r="4.5"/><circle cx="368" cy="142" r="4.5"/><circle cx="368" cy="162" r="4.5"/></g><g stroke="#f08a24"><circle cx="216" cy="242" r="4.5"/><circle cx="216" cy="262" r="4.5"/><circle cx="368" cy="242" r="4.5"/><circle cx="368" cy="262" r="4.5"/></g></g>
+<path d="M520 142H568M520 162H568M520 242H568M520 262H568" fill="none" stroke="#9d9ca3" stroke-width="1.25" stroke-dasharray="4 4"/>
+</svg>
+</figure>
+
+  <div class="scroll"><table class="tbl wide">
+    <tr><th>Cubase calls it</th><th>Left wire</th><th>Right wire</th><th>Plug it into</th></tr>
+    <tr><td>A + Trig <span style="color:var(--mute);font-weight:400">(Out 1)</span></td><td>Row A pitch</td><td>Trigger: rests at +5 V, drops to ground while a note sounds</td><td>MS-50 side-chain 1: EXT IN, EXT TRIG</td></tr>
+    <tr><td>B + C <span style="color:var(--mute);font-weight:400">(Out 2)</span></td><td>Row B voltage</td><td>Row C voltage</td><td>MS-50 side-chain 2: EXT B, EXT C</td></tr>
+    <tr><td>Mixer + Gate <span style="color:var(--mute);font-weight:400">(Out 3)</span></td><td>Analog mixer: the sum of MIX IN 1 and 2</td><td>Gate: 0 V at rest, +5 V while a note sounds</td><td>Other synths (MS-20 style gate); not the MS-50</td></tr>
+    <tr><td>Velocity + Wheel <span style="color:var(--mute);font-weight:400">(Out 4, off)</span></td><td>Velocity of the last MIDI note played in</td><td>Mod wheel</td><td>Any 0 to +5 V input; the sequence doesn't use it</td></tr>
+  </table></div>
+  <p class="note">These are voltages, not sound: 4 V is full scale (0.25 per volt, as on the MS-50; a setting gives 10 V). Route the SQ-10 channels to No Bus with faders at 0 dB: any level change on the way changes the pitch.</p>
+  <p style="color:var(--mute);margin-top:18px">The SQ-10 has no MIDI of its own. The plugin takes MIDI from your keyboard or a clip for transpose, jump and step record, and Out 4 turns it into voltage. Going the other way, the two jacks marked SIDE-CHAIN L and R under the panel are inputs: they bring two voltages from another track into the SQ-10, to patch wherever a cable goes. You don't need them to play a synth.</p>
+  <img class="frame" style="margin-top:28px" src="assets/strip-1600.webp" srcset="assets/strip-800.webp 800w, assets/strip-1600.webp 1600w" sizes="(max-width:1180px) 100vw, 1140px" width="1600" height="86" alt="The host interface strip: side-chain L and R jacks, Out 1 to 3, and live voltage readouts for channels A, B and C">
+</div></section>
+
+<section id="rear"><div class="wrap">
+  <div class="grid g2">
+    <div>
+      <div class="kicker">Modern assist features</div>
+      <h2>A rear panel the SQ-10 never had.</h2>
+      <p class="sub" style="margin-bottom:20px">Press REAR and the panel turns around. Everything here is off or neutral until you set it, so the front still behaves like 1978.</p>
+      <ul class="ticks">
+        <li>Per-step ratchet, chance, gate length and slide</li>
+        <li>Row length and clock divide per row for polymeter, plus swing and mutate</li>
+        <li>Scale and key per row to keep the knobs in tune</li>
+        <li>16 patterns with chaining, snapshots A/B with morph</li>
+        <li>Row tools: shift, reverse, invert, dice, clear, copy between rows</li>
+        <li>Drag a sequence out as a MIDI clip, or import one</li>
+        <li>MIDI keys for step, transpose, hold, jump and step record; MIDI out with CC and pitch bend; host clock with swing</li>
+      </ul>
+    </div>
+    <img class="frame" src="assets/rear-1600.webp" srcset="assets/rear-800.webp 800w, assets/rear-1600.webp 1600w" sizes="(max-width:900px) 100vw, 560px" width="1600" height="932" alt="The SQ-10 rear panel with step edit (ratchet, chance, gate, slide), row lengths and divides, scale, patterns, snapshots and row tools">
+  </div>
+</div></section>
+
+<section id="ms50" class="alt"><div class="wrap">
+  <div class="kicker">Better together</div>
+  <h2>Built to pair with the MS-50.</h2>
+  <p class="sub">The SQ-10 and the <a href="https://rvanraamsdonk.github.io/vst3-contenu-ms50/">Contenu MS-50</a> share one voltage convention. A + Trig goes to the MS-50's side-chain, B + C to its second side-chain, and <em>Patch for SQ-10</em> in the MS-50 menu cables them on in one click.</p>
+  <img class="frame" src="assets/pair-1600.webp" srcset="assets/pair-800.webp 800w, assets/pair-1600.webp 1600w" sizes="(max-width:1180px) 100vw, 1140px" width="1600" height="446" alt="The Contenu MS-50 and the SQ-10 side by side, each with patch cables">
+  <div class="grid g2" style="margin-top:48px">
+    <img class="frame" src="assets/patch-1600.webp" srcset="assets/patch-800.webp 800w, assets/patch-1600.webp 1600w" sizes="(max-width:900px) 100vw, 560px" width="1094" height="564" alt="Close-up of the jack field: channel C patched into the clock's ÷2/volt input">
+    <div>
+      <h3 style="font-size:24px;margin-bottom:12px">Self-patching, the 1978 way</h3>
+      <p style="color:var(--mute);margin:0 0 14px">Patch channel C into the clock's ÷2/volt input and each step sets its own length. Patch a step's trigger out into reset for shorter loops. Sum two voltages in the analog mixer.</p>
+      <p style="color:var(--mute);margin:0">The factory list has 41 sequences to start from: bass lines, melodies, rhythm and time, modulation, and one group for each rear-panel addition.</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="install"><div class="wrap">
+  <div class="kicker">Install</div>
+  <h2>Download it, then load it in Cubase.</h2>
+  <p class="sub">Ready-made builds for Windows and macOS are on the release page. It is free and open source.</p>
+  <div class="cta" style="margin-bottom:34px">
+    <a class="btn primary" href="https://github.com/rvanraamsdonk/vst3-contenu-sq10/releases/latest">Download for Windows</a>
+    <a class="btn primary" href="https://github.com/rvanraamsdonk/vst3-contenu-sq10/releases/latest">Download for macOS</a>
+  </div>
+  <div class="grid g2" style="align-items:start">
+    <div class="steps">
+      <div class="step"><h3>Windows</h3>
+        <p style="margin:0;color:var(--mute)">Unzip, and copy the <code>SQ-10.vst3</code> folder to:</p>
+<pre>C:\Program Files\Common Files\VST3</pre></div>
+      <div class="step"><h3>macOS</h3>
+        <p style="margin:0;color:var(--mute)">Unzip, and copy <code>SQ-10.vst3</code> and <code>SQ-10.component</code> (AU) to:</p>
+<pre>~/Library/Audio/Plug-Ins/VST3
+~/Library/Audio/Plug-Ins/Components</pre>
+        <p style="margin:10px 0 0;color:var(--mute)">The build is not notarized by Apple. If macOS refuses to open it, clear the download flag once:</p>
+<pre>xattr -dr com.apple.quarantine ~/Library/Audio/Plug-Ins/VST3/SQ-10.vst3</pre></div>
+      <div class="step"><h3>Or build it yourself</h3>
+<pre>git clone https://github.com/rvanraamsdonk/vst3-contenu-sq10
+./build.sh    <span class="c"># macOS</span>
+build.cmd     <span class="c"># Windows</span></pre></div>
+    </div>
+    <div class="card">
+      <h3>In Cubase</h3>
+      <ul class="ticks" style="margin-top:10px">
+        <li>Load the SQ-10 on an instrument track and the MS-50 (or another synth) on a second one.</li>
+        <li>For rows B and C, open the SQ-10's Activate Outputs and tick <em>B + C</em>.</li>
+        <li>Route every SQ-10 channel to No Bus. Fader at 0 dB, pan centred, no inserts.</li>
+        <li>On the MS-50, turn side-chain on: source <em>SQ-10 A + Trig</em>, and <em>SQ-10 B + C</em> for side-chain 2. Sends at 0 dB.</li>
+        <li>MS-50 menu &gt; <em>Patch for SQ-10</em>, or a program from "With the SQ-10".</li>
+        <li>Start the transport or press START/STOP. Tune with the SQ-10's knobs, not with faders.</li>
+      </ul>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <span>Contenu SQ-10 is an independent instrument, free under the GNU AGPLv3. Korg, SQ-10, MS-20 and MS-50 are trademarks of their owner; Contenu is not affiliated with or endorsed by Korg.</span>
+  <span><a href="https://github.com/rvanraamsdonk/vst3-contenu-sq10">GitHub</a> · <a href="https://github.com/rvanraamsdonk/vst3-contenu-sq10/blob/main/docs/SOURCES.md">Sources</a> · <a href="https://github.com/rvanraamsdonk/vst3-contenu-sq10/blob/main/docs/QUALITY.md">Quality notes</a></span>
+</div></footer>
+
+<div id="lb"><img alt=""></div>
+<script>
+const lb=document.getElementById('lb'),li=lb.querySelector('img');
+document.querySelectorAll('.shot,.frame').forEach(i=>i.addEventListener('click',()=>{li.src=i.currentSrc.replace('-800.','-1600.');li.alt=i.alt;lb.classList.add('on')}));
+lb.addEventListener('click',()=>lb.classList.remove('on'));
+addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+</script>
+</body>
+</html>

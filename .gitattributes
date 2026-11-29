@@ -1,0 +1,15 @@
+*.ps1 text eol=crlf
+*.cmd text eol=crlf
+*.vbs text eol=crlf
+*.bin binary
+*.syx binary
+*.mid binary
+*.wav binary
+*.pdf binary
+*.png binary
+*.jpg binary
+*.zip binary
+*.ttf binary
+*.jp2 binary
+*.webp binary
+*.sh text eol=lf

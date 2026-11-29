@@ -1,0 +1,6 @@
+build*/
+out/
+.DS_Store
+
+# manual build: raw snapshots
+docs/manual/shots/raw-*.png
